@@ -1,13 +1,26 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, BadgeCheck, Building2, House, Video } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  BarChart3,
+  Building2,
+  Gavel,
+  House,
+  Lock,
+  Scale,
+  ShieldCheck,
+  Users,
+  Video,
+} from "lucide-react";
 import { Expandable } from "@/components/site/expandable";
 import { FinalCta } from "@/components/site/home/sections";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Reveal } from "@/components/ui/reveal";
-import { company, credentials, memberships } from "@/data/vc";
+import { company, credentials, memberships, standards } from "@/data/vc";
 import { getTeam } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -15,6 +28,8 @@ export const metadata: Metadata = {
   description: company.intro,
 };
 
+// One icon per item in `standards`, in the same order.
+const standardIcons = [Scale, BarChart3, Gavel, ShieldCheck, Lock, Users];
 
 const ways = [
   {
@@ -144,6 +159,28 @@ export default async function AboutPage() {
                 ))}
               </ul>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-cloud py-14 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <SectionHeading center eyebrow="Our standards" title="The standards behind every opinion" />
+          <div className="mobile-swipe mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+            {standards.map((s, i) => {
+              const Icon = standardIcons[i];
+              return (
+                <Reveal key={s.title} delay={(i % 3) * 110}>
+                  <div className="h-full rounded-sm bg-white p-7 shadow-sm ring-1 ring-navy-900/5">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-sm bg-gold-100 text-gold-600">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <h3 className="font-heading mt-5 text-xl font-bold uppercase tracking-wide text-navy-900">{s.title}</h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-500">{s.text}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

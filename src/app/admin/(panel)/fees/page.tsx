@@ -14,8 +14,16 @@ export default async function AdminFeesPage() {
     <div className="space-y-8">
       <PageHeader
         title="Fees"
-        description="Services and prices on the Fees page and the service pages. Clients pay for priced items online with PayPal. Leave the price empty for 'Request a quote'. Untick 'Shown' to hide a fee without deleting it."
+        description="Services and prices on the Fees page and the service pages. Leave the price empty for 'Request a quote'. Untick 'Shown' to hide a fee without deleting it."
       />
+      <div className="rounded-lg border border-gold-400 bg-gold-100 px-5 py-4 text-sm leading-relaxed text-navy-900">
+        <p className="font-semibold">Fees paid online use your PayPal buttons</p>
+        <p className="mt-1">
+          The amount a client pays is set on the PayPal button, not here. If you change one of these prices, change the same
+          button in your PayPal account too, so the website and PayPal match. A new priced fee shows &quot;Request an invoice&quot;
+          until it has its own PayPal button.
+        </p>
+      </div>
       {shopCategories.map((c) => {
         const rows = products.filter((p) => p.category === c.id);
         return (

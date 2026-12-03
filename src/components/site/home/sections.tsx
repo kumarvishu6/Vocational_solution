@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { ServiceCard } from "@/components/site/service-card";
 import { CountUp } from "@/components/ui/count-up";
 import { Reveal } from "@/components/ui/reveal";
-import { company, offices, podcast, services, specialPrograms, stats, whyRetain } from "@/data/vc";
+import { company, evaluationProcess, offices, podcast, services, specialPrograms, stats, whyRetain } from "@/data/vc";
 import { getTeam } from "@/lib/content";
 
 function TextLink({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
@@ -120,6 +120,44 @@ export function FeaturedServices() {
             </Reveal>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function HowItWorks() {
+  return (
+    <section className="relative overflow-hidden bg-navy-900 py-14 text-white sm:py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <Reveal>
+            <p className="eyebrow-line text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">How it works</p>
+            <h2 className="font-heading mt-3 max-w-2xl text-3xl font-bold uppercase leading-tight tracking-wide sm:text-4xl">
+              A clear process from first call to final opinion
+            </h2>
+          </Reveal>
+          <Reveal>
+            <TextLink href="/book" light>
+              Start with a free consultation
+            </TextLink>
+          </Reveal>
+        </div>
+        <ol className="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {evaluationProcess.map((step, i) => (
+            <li key={step.title} className="relative">
+              {i < evaluationProcess.length - 1 && (
+                <span aria-hidden className="absolute -right-6 left-16 top-7 border-t-2 border-dashed border-gold-400/50 max-lg:hidden" />
+              )}
+              <Reveal delay={i * 90}>
+                <span className="font-heading relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold-400 bg-navy-900 text-xl font-bold text-gold-300">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-heading mt-5 text-xl font-bold uppercase tracking-wide">{step.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-white/70">{step.text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

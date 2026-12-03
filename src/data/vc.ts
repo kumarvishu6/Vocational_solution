@@ -384,9 +384,9 @@ export const serviceDetails: Record<string, { lead: string; sections: ServiceSec
       },
       {
         title: "Vocational planning",
-        summary: "A rehabilitative plan with training, cost, and timeline for bridge-the-gap alimony.",
+        summary: "A rehabilitative plan with training, cost, and timeline to support rehabilitative alimony.",
         body: [
-          "Returning to the workforce is a challenging task, especially for someone who has been out of work for an extended period. If retraining is necessary, we provide a comprehensive rehabilitative plan detailing the steps to take when returning to work, including appropriate training programs and the cost and length of time needed to complete them. This is used in the bridge-the-gap alimony process.",
+          "Returning to the workforce is a challenging task, especially for someone who has been out of work for an extended period. If retraining is necessary, we provide a comprehensive rehabilitative plan detailing the steps to take when returning to work, including appropriate training programs and the cost and length of time needed to complete them. Florida law requires a specific and defined rehabilitative plan for rehabilitative alimony, and the plan also informs bridge-the-gap requests.",
         ],
       },
     ],
@@ -518,6 +518,249 @@ export const serviceDetails: Record<string, { lead: string; sections: ServiceSec
           "Premium career counseling includes interest, work value, and ability testing and a brief personality assessment, with possible career options in your local or other area. We provide job growth numbers and median pay, and where and what training programs are available. Includes two hours of face-to-face or remote career counseling.",
           "Please complete an intake form and provide any transcripts of education or additional testing.",
         ],
+      },
+    ],
+  },
+};
+
+export type Faq = { question: string; answer: string };
+
+export type ServiceExtras = {
+  /** Who usually retains us for this service. */
+  audience: string[];
+  /** How an engagement runs, start to finish. */
+  process: { title: string; text: string }[];
+  /** What the client receives. */
+  deliverables: string[];
+  /** A short, sourced note on the law or data behind the work. */
+  insight: { eyebrow: string; title: string; text: string; source: { label: string; href: string } };
+  faqs: Faq[];
+};
+
+/** Extra service-page content: process, deliverables, a sourced insight, and FAQs. */
+export const serviceExtras: Record<string, ServiceExtras> = {
+  "personal-injury": {
+    audience: ["Plaintiff attorneys", "Defense attorneys", "Insurance carriers", "Life care planners & economists"],
+    process: [
+      { title: "Records review", text: "Medical, education, employment, and earnings records are reviewed and summarized." },
+      { title: "Interview & testing", text: "A structured interview and a standardized battery of vocational tests." },
+      { title: "Analysis", text: "Transferable skills analysis and labor market research, before and after the injury." },
+      { title: "Report & testimony", text: "A written opinion ready for disclosure, deposition, and trial." },
+    ],
+    deliverables: [
+      "Pre-injury and post-injury earning capacity",
+      "Loss of access to the labor market",
+      "Transferable skills analysis",
+      "Labor market survey with current wages",
+      "Written report and expert testimony",
+    ],
+    insight: {
+      eyebrow: "Built for the courtroom",
+      title: "Opinions that meet Florida's Daubert standard",
+      text: "Since 2019, Florida courts have applied the Daubert standard to expert testimony. Under section 90.702, an expert's opinion must rest on sufficient facts or data and on reliable principles and methods, reliably applied to the case. Our evaluations follow a documented, peer-reviewed methodology so the opinion holds up to that test.",
+      source: { label: "Section 90.702, Florida Statutes", href: "https://www.flsenate.gov/Laws/Statutes/2025/90.702" },
+    },
+    faqs: [
+      {
+        question: "Do you work for the plaintiff or the defense?",
+        answer: "Both. Our methodology and opinions are the same whoever retains us, and that objectivity is what makes the opinion credible.",
+      },
+      {
+        question: "What records should we send?",
+        answer:
+          "A scope of service letter, medical records, and employment, education, and earnings records such as W-2s, tax returns, and the Social Security earnings statement. We confirm the exact list for your case.",
+      },
+      {
+        question: "Can you rebut the opposing vocational expert?",
+        answer:
+          "Yes. We review the opposing report, its methodology, and its labor market data, and identify where the conclusions are not supported by the evidence.",
+      },
+    ],
+  },
+  "marital-dissolution": {
+    audience: ["Family law attorneys", "Spouses and their counsel", "Mediators", "Collaborative teams"],
+    process: [
+      { title: "Intake & records", text: "Work history, education, W-2s, and the Social Security earnings statement." },
+      { title: "Interview & testing", text: "Aptitudes, interests, transferable skills, and physical capacity to work." },
+      { title: "Labor market research", text: "Wage data and direct contact with local employers and staffing agencies." },
+      { title: "Report & testimony", text: "An earning capacity report for counsel, mediation, and the court." },
+    ],
+    deliverables: [
+      "Employability opinion",
+      "Wage-earning capacity with sources",
+      "Current job openings the spouse qualifies for",
+      "Rehabilitative plan with training cost and timeline",
+      "Mediation, deposition, and trial testimony",
+    ],
+    insight: {
+      eyebrow: "Florida law update",
+      title: "Alimony after the 2023 reform",
+      text: "For alimony judgments entered on or after July 1, 2023, Florida no longer awards permanent alimony. Rehabilitative alimony is limited to five years and requires a specific and defined rehabilitative plan, and bridge-the-gap alimony is limited to two years. Earning capacity evidence and a realistic vocational plan now carry more weight than ever.",
+      source: { label: "Section 61.08, Florida Statutes", href: "https://www.flsenate.gov/Laws/Statutes/2025/61.08" },
+    },
+    faqs: [
+      {
+        question: "What if a spouse is not working or is underemployed?",
+        answer:
+          "Under section 61.30(2)(b), Florida Statutes, a court can impute income when unemployment or underemployment is voluntary. The court must identify the amount and source of that income, based on work the person is qualified for. An earning capacity evaluation documents exactly that.",
+      },
+      {
+        question: "Can you evaluate a spouse who says they have a disability?",
+        answer:
+          "Yes. We consider the medical records and functional capacity, then identify which jobs are appropriate and what accommodations would help the person work.",
+      },
+      {
+        question: "When should we retain a vocational expert?",
+        answer:
+          "Early, ideally before mediation, so alimony and child support discussions start from supported earning capacity figures rather than assumptions.",
+      },
+    ],
+  },
+  "collaborative-divorce": {
+    audience: ["Collaborative attorneys", "Financial neutrals", "Mental health professionals", "Spouses"],
+    process: [
+      { title: "Team referral", text: "The collaborative team agrees on the vocational questions to answer." },
+      { title: "Evaluation", text: "An interview and vocational testing to identify skills, interests, and goals." },
+      { title: "Shared findings", text: "Results are shared with the team, so everyone works from the same facts." },
+      { title: "Planning", text: "Realistic career goals, earnings, and training feed the settlement." },
+    ],
+    deliverables: [
+      "Neutral vocational evaluation",
+      "Realistic career goals and earning potential",
+      "Training options with cost and timeline",
+      "Findings presented to the collaborative team",
+    ],
+    insight: {
+      eyebrow: "Florida law",
+      title: "The Collaborative Law Process Act",
+      text: "Since 2016, Florida law has set out the collaborative process for family disputes in sections 61.55 to 61.58, Florida Statutes, including the confidentiality of collaborative communications. Information is shared openly within the team instead of being fought over in court.",
+      source: { label: "Chapter 61, Part III, Florida Statutes", href: "https://www.flsenate.gov/Laws/Statutes/2025/Chapter61/Part_III" },
+    },
+    faqs: [
+      {
+        question: "Does a collaborative divorce go to court?",
+        answer:
+          "The spouses and their attorneys agree to resolve the issues outside of court. If the process ends without an agreement, the case can move to litigation, usually with new attorneys.",
+      },
+      {
+        question: "Are the results shared with both spouses?",
+        answer: "Yes. In the collaborative process, findings are shared with the whole team so both spouses negotiate from the same information.",
+      },
+      {
+        question: "Is the evaluation useful if I have been out of work for years?",
+        answer:
+          "Especially then. The evaluation shows how your skills fit today's labor market and what training, if any, would help you return to work.",
+      },
+    ],
+  },
+  "other-litigation-support": {
+    audience: ["Employment law attorneys", "Social Security representatives", "Disability claimants & counsel", "Product liability teams"],
+    process: [
+      { title: "Scope of service", text: "A scope of service letter defines the questions and the records needed." },
+      { title: "Records review", text: "Medical and employment records are summarized by date and provider." },
+      { title: "Vocational analysis", text: "Occupational classification, testing, and labor market research." },
+      { title: "Report & testimony", text: "A comprehensive report so you can settle or proceed with litigation." },
+    ],
+    deliverables: [
+      "Chronological medical records summaries",
+      "Occupational classification and transferable skills",
+      "Labor market surveys of jobs, pay, and requirements",
+      "Comprehensive written reports",
+      "Expert testimony when needed",
+    ],
+    insight: {
+      eyebrow: "Social Security hearings",
+      title: "Step five of the disability evaluation",
+      text: "At step five of the Social Security disability evaluation, the agency must show that other work the claimant can do exists in significant numbers in the national economy. Our occupational analysis, testing, and transferable skills findings give representatives what they need to question the SSA vocational expert.",
+      source: { label: "20 CFR 404.1560, Social Security Administration", href: "https://www.ssa.gov/OP_Home/cfr20/404/404-1560.htm" },
+    },
+    faqs: [
+      {
+        question: "What do you need to start a long-term disability review?",
+        answer: "A scope of service letter, the insurance policy, and the medical records.",
+      },
+      {
+        question: "Can you help before a Social Security hearing?",
+        answer:
+          "Yes. We classify your client's past work, provide psychometric testing and a transferable skills analysis, and identify whether other occupations are realistic.",
+      },
+      {
+        question: "Do you work with the other experts on a case?",
+        answer:
+          "Yes. Our counselors collaborate with the other experts so the analysis is comprehensive, timely, and cost-efficient.",
+      },
+    ],
+  },
+  "vocational-rehabilitation": {
+    audience: ["Florida DVR participants", "Individuals with disabilities", "Veterans", "Counselors & case managers"],
+    process: [
+      { title: "Referral", text: "Your VR counselor or case manager refers you, or you contact us directly." },
+      { title: "Evaluation day", text: "An interview and assessments, usually about five hours." },
+      { title: "Your results", text: "We identify realistic job goals, wages, and openings in your area." },
+      { title: "Next steps", text: "A written report gives your counselor clear recommendations." },
+    ],
+    deliverables: [
+      "Written evaluation report",
+      "Realistic vocational goals",
+      "Recommended workplace accommodations",
+      "Training and service recommendations",
+    ],
+    insight: {
+      eyebrow: "Partner provider",
+      title: "Florida Division of Vocational Rehabilitation",
+      text: "The Division of Vocational Rehabilitation is a federal-state program that helps people with physical or mental disabilities prepare for, gain, or keep a job. Our evaluations give your VR counselor clear, practical information to build your employment plan.",
+      source: { label: "Florida Division of Vocational Rehabilitation", href: "https://www.rehabworks.org/" },
+    },
+    faqs: [
+      {
+        question: "How long does an evaluation take?",
+        answer:
+          "A comprehensive evaluation is usually completed in one day and lasts about five hours. Work site evaluations take one or two days.",
+      },
+      {
+        question: "Are the tests difficult?",
+        answer:
+          "There is no pass or fail. Some assessments are on paper and some are on a computer, and they simply help us understand your strengths, interests, and the support you may need.",
+      },
+      {
+        question: "Can I get accommodations during the evaluation?",
+        answer: "Yes. Let us know what you need when you schedule, and we will plan the day around it.",
+      },
+    ],
+  },
+  "career-counseling": {
+    audience: ["High school students", "College graduates", "Midlife career changers", "Athletes & veterans"],
+    process: [
+      { title: "Intake form", text: "Share your background, goals, and any transcripts or past testing." },
+      { title: "Testing", text: "Interest, work value, and ability testing with a brief personality assessment." },
+      { title: "Career research", text: "Options in your area, with median pay, job growth, and training programs." },
+      { title: "Counseling", text: "Two hours of face-to-face or remote counseling to build your plan." },
+    ],
+    deliverables: [
+      "Interest, work value, and ability results",
+      "Brief personality assessment",
+      "Career options with median pay and job growth",
+      "Training programs and where to find them",
+      "Two hours of career counseling",
+    ],
+    insight: {
+      eyebrow: "Data, not guesswork",
+      title: "Grounded in U.S. Department of Labor data",
+      text: "The U.S. Bureau of Labor Statistics publishes median pay, required education, and 10-year job outlook for hundreds of occupations. We pair that data with your test results and local options, so your plan rests on facts.",
+      source: { label: "BLS Occupational Outlook Handbook", href: "https://www.bls.gov/ooh/" },
+    },
+    faqs: [
+      {
+        question: "Is career counseling available outside Florida?",
+        answer: "Yes. Career transition services are available nationally, in person, by phone, or by video.",
+      },
+      {
+        question: "What do I need to get started?",
+        answer: "An intake form, plus any transcripts of education or previous testing you have.",
+      },
+      {
+        question: "How do I pay?",
+        answer: "Premium Career Counseling can be paid securely online with PayPal, Venmo, or any debit or credit card. No PayPal account is needed.",
       },
     ],
   },
@@ -656,7 +899,7 @@ export const consultationTypes = [
   },
 ];
 
-export const faqs = [
+export const faqs: Faq[] = [
   {
     question: "What does a vocational expert witness do?",
     answer:
@@ -678,10 +921,53 @@ export const faqs = [
       "Yes. Virtual vocational evaluations are available, and we also meet clients in a Regus office suite or at home. An in-person evaluation may be needed in certain disability-related cases.",
   },
   {
+    question: "How long does a vocational evaluation take?",
+    answer:
+      "Most evaluations are completed in one day and last about five hours, including an interview and a battery of vocational tests. The written report follows once testing, records review, and labor market research are complete.",
+  },
+  {
+    question: "What records should we provide?",
+    answer:
+      "Usually a scope of service letter, medical records, and employment, education, and earnings records such as W-2s, tax returns, and the Social Security earnings statement. We confirm the exact list for each case.",
+  },
+  {
+    question: "What is a transferable skills analysis?",
+    answer:
+      "It identifies the skills a person developed in past semiskilled or skilled work and matches them to other jobs they could perform, which is key when someone cannot return to their previous occupation.",
+  },
+  {
+    question: "Where do you work?",
+    answer:
+      "We have offices in Tampa, Saint Petersburg, Sarasota, and Fort Myers serving the Naples area, and offer virtual evaluations. Ms. Fisher has qualified as an expert in most Florida counties and in federal court.",
+  },
+  {
+    question: "How are fees paid?",
+    answer:
+      "Case consultations, retainers, and Premium Career Counseling can be paid securely online with PayPal, Venmo, or any card. Other services are quoted or invoiced by our office.",
+  },
+  {
     question: "How do I get started?",
     answer:
       "Book a consultation online, call (813) 362-4078, or send a message through the contact page. We'll discuss the case and the type of vocational evaluation needed.",
   },
+];
+
+/** Home page: how a typical engagement runs. */
+export const evaluationProcess = [
+  { title: "Free consultation", text: "Tell us about the case and we recommend the right evaluation, at no cost." },
+  { title: "Scope & records", text: "A scope of service letter and the medical, employment, education, and earnings records we need." },
+  { title: "Evaluation", text: "An interview and standardized vocational testing, in-office, virtually, or at home." },
+  { title: "Report & testimony", text: "A clear, defensible written opinion, with deposition and trial testimony when needed." },
+];
+
+/** About page: the standards behind every opinion. */
+export const standards = [
+  { title: "Objective", text: "The same methodology and the same opinion, whether we are retained by the plaintiff or the defense." },
+  { title: "Evidence-based", text: "Peer-reviewed methods, standardized testing, and current labor market data from the U.S. Department of Labor and local employers." },
+  { title: "Daubert-ready", text: "Opinions documented to meet the standard for expert testimony in section 90.702, Florida Statutes, and federal court." },
+  { title: "Ethical", text: "Our Certified Rehabilitation Counselors are bound by the CRCC Code of Professional Ethics." },
+  { title: "Confidential", text: "What you share with us stays confidential, whether or not we are retained." },
+  { title: "Team-backed", text: "Every case is supported by master's-level counselors experienced in records review and labor market research." },
 ];
 
 export const memberships = [

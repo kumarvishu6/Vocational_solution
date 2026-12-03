@@ -3,6 +3,7 @@ import { Hero } from "@/components/site/home/hero";
 import {
   FeaturedServices,
   FinalCta,
+  HowItWorks,
   Leadership,
   PodcastFeature,
   SpecialPrograms,
@@ -23,6 +24,7 @@ export default function HomePage() {
       <Hero />
       <WhoWeAre />
       <FeaturedServices />
+      <HowItWorks />
       <WhyRetain />
       <StatsBand />
       <Leadership />

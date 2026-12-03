@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { company } from "@/data/vc";
+import { siteUrl } from "@/lib/site-url";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,9 +16,6 @@ const fraunces = Fraunces({
   axes: ["opsz"],
   display: "swap",
 });
-
-// Vercel provides the production domain, so share links stay correct after the domain switch.
-const siteUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "vocational-solution.vercel.app"}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { saveEpisode, savePost, saveProduct, saveTeamMember, type FormState } from "@/app/admin/actions";
 import { ImageField, SubmitButton } from "@/components/admin/controls";
 import { Card, Field, inputClass, toLocalInput } from "@/components/admin/ui";
+import { paypalButtonFor } from "@/data/vc";
 import type { Episode, Post } from "@/lib/content";
 
 const initial: FormState = {};
@@ -215,6 +216,11 @@ export function ProductForm({ product, defaultCategory = "court" }: { product?: 
         <Field label="Description" hint="One or two sentences shown on the fee card. Leave empty for 'call for pricing' items.">
           <textarea name="description" rows={2} defaultValue={product?.description ?? ""} className={inputClass} />
         </Field>
+        {product && paypalButtonFor(product.id) && (
+          <p className="mt-2 rounded-md bg-gold-100 px-3 py-2 text-xs font-medium text-navy-900">
+            This fee is paid with a PayPal button. If you change the price here, change it on the PayPal button too.
+          </p>
+        )}
       </div>
       {(state.error || state.saved) && (
         <p className={`text-sm md:col-span-5 ${state.error ? "text-amaranth-500" : "text-emerald-700"}`}>

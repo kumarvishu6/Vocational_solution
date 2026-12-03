@@ -35,7 +35,7 @@ export default async function PayPage({ params }: PageProps<"/pay/[id]">) {
   const isRetainer = id.startsWith("retainer-");
   const kind = isRetainer ? "Litigation retainer" : id.startsWith("career-") ? "Career counseling" : "Consultation";
   const nextSteps = [
-    { title: "Pay securely", text: "PayPal, Venmo, Apple Pay, or any debit or credit card. No PayPal account needed." },
+    { title: "Pay securely", text: "PayPal, Venmo, or any debit or credit card. No PayPal account needed." },
     { title: "Receipt by email", text: "PayPal emails your receipt as soon as the payment goes through." },
     {
       title: "We follow up",

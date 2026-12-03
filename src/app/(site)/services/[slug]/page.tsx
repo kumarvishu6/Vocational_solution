@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, CreditCard, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, CreditCard, FileText, Landmark, Phone, Users } from "lucide-react";
 import { Expandable } from "@/components/site/expandable";
+import { FaqList } from "@/components/site/faq-list";
 import { FinalCta } from "@/components/site/home/sections";
 import { SiteIcon } from "@/components/site/icon";
 import { PageHero } from "@/components/site/page-hero";
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal } from "@/components/ui/reveal";
-import { company, reasons, serviceDetails, serviceFees, services } from "@/data/vc";
+import { company, reasons, serviceDetails, serviceExtras, serviceFees, services } from "@/data/vc";
 import { getProducts } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +33,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const products = await getProducts();
   const fees = (serviceFees[slug] ?? []).flatMap((id) => products.filter((p) => p.id === id));
   const reasonList = detail.reasonsId ? reasons.find((r) => r.id === detail.reasonsId) : undefined;
+  const extras = serviceExtras[slug];
 
   return (
     <>
@@ -45,7 +47,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <section className="bg-white py-12 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1fr_340px] lg:px-10">
-          <div className="space-y-12">
+          <div className="min-w-0 space-y-12">
             <div>
               <Reveal>
                 <p className="eyebrow-line text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">What we provide</p>
@@ -89,6 +91,88 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </Expandable>
               </Reveal>
             </div>
+
+            {extras && (
+              <div>
+                <Reveal>
+                  <p className="eyebrow-line text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">How it works</p>
+                  <h2 className="font-heading mt-3 text-2xl font-bold uppercase tracking-wide text-navy-900 sm:text-3xl">
+                    From first call to final report
+                  </h2>
+                </Reveal>
+                <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-5">
+                  {extras.process.map((step, i) => (
+                    <Reveal key={step.title} delay={i * 80}>
+                      <div className="relative flex gap-4 xl:block">
+                        {i < extras.process.length - 1 && (
+                          <span aria-hidden className="absolute -right-5 left-12 top-5 border-t-2 border-dashed border-gold-400/70 max-xl:hidden" />
+                        )}
+                        <span className="font-heading relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-gold-300 ring-4 ring-white">
+                          {i + 1}
+                        </span>
+                        <div className="xl:mt-4">
+                          <p className="font-semibold text-navy-900">{step.title}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-ink-500">{step.text}</p>
+                        </div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+                <Reveal>
+                  <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-navy-900/10 pt-6">
+                    <span className="mr-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink-500">
+                      <Users className="h-4 w-4 text-gold-600" /> Who we work with
+                    </span>
+                    {extras.audience.map((a) => (
+                      <span key={a} className="rounded-full bg-cloud px-3.5 py-1.5 text-sm font-medium text-navy-900 ring-1 ring-navy-900/10">
+                        {a}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
+              </div>
+            )}
+
+            {extras && (
+              <div className="grid gap-6 md:grid-cols-2">
+                <Reveal>
+                  <div className="h-full rounded-sm border border-navy-900/10 p-7">
+                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">
+                      <FileText className="h-4 w-4" /> What you receive
+                    </p>
+                    <ul className="mt-5 space-y-3">
+                      {extras.deliverables.map((d) => (
+                        <li key={d} className="flex items-start gap-3 text-[0.95rem] leading-snug text-ink-700">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+                <Reveal delay={100}>
+                  <aside className="relative flex h-full flex-col overflow-hidden rounded-sm bg-cloud p-7">
+                    <span className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-gold-400 to-amaranth-500" />
+                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-amaranth-500">
+                      <Landmark className="h-4 w-4" /> {extras.insight.eyebrow}
+                    </p>
+                    <h2 className="font-heading mt-3 text-xl font-bold uppercase leading-tight tracking-wide text-navy-900">
+                      {extras.insight.title}
+                    </h2>
+                    <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-700">{extras.insight.text}</p>
+                    <a
+                      href={extras.insight.source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto block pt-5 text-xs font-semibold uppercase leading-relaxed tracking-[0.14em] text-navy-900 hover:text-amaranth-500"
+                    >
+                      Source: {extras.insight.source.label}
+                      <ArrowUpRight className="ml-1 inline h-3.5 w-3.5 align-[-2px]" />
+                    </a>
+                  </aside>
+                </Reveal>
+              </div>
+            )}
 
             {reasonList && (
               <Reveal>
@@ -136,9 +220,25 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </div>
               </div>
             )}
+
+            {extras && (
+              <div>
+                <Reveal>
+                  <p className="eyebrow-line text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">Questions</p>
+                  <h2 className="font-heading mt-3 text-2xl font-bold uppercase tracking-wide text-navy-900 sm:text-3xl">
+                    {service.title}: common questions
+                  </h2>
+                </Reveal>
+                <Reveal delay={80}>
+                  <div className="mt-6">
+                    <FaqList items={extras.faqs} />
+                  </div>
+                </Reveal>
+              </div>
+            )}
           </div>
 
-          <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+          <aside className="min-w-0 space-y-6 lg:sticky lg:top-28 lg:self-start">
             <Reveal from="right">
               <div className="rounded-sm bg-cloud p-6">
                 <p className="font-heading text-lg font-bold uppercase tracking-wide text-navy-900">All services</p>
