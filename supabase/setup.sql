@@ -174,7 +174,6 @@ insert into public.products (id, category, name, detail, description, price, sor
   ('medical-records-review', 'other', 'Medical Records Review', null, null, null, 2, true),
   ('ada-accommodations', 'other', 'ADA Reasonable Accommodations', null, null, null, 3, true),
   ('testing-assessments', 'other', 'Testing Assessments for Individuals', null, null, null, 4, true),
-  ('post-offer-screenings', 'other', 'Small Business Post-Offer Screenings', null, null, null, 5, true),
-  ('website-test-payment', 'court', 'Website test payment', 'Refund after testing', 'A $1 item for testing PayPal checkout. Keep hidden except while testing.', 1, 99, false)
+  ('post-offer-screenings', 'other', 'Small Business Post-Offer Screenings', null, null, null, 5, true)
 on conflict (id) do update set category = excluded.category, name = excluded.name, detail = excluded.detail,
   description = excluded.description, price = excluded.price, sort = excluded.sort, active = excluded.active;

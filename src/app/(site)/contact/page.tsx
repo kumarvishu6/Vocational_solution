@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight, ArrowUpRight, CalendarCheck, Clock, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { FaqList } from "@/components/site/faq-list";
-import { InquiryForm } from "@/components/site/inquiry-form";
+import { InquiryForm, InquiryFormFromUrl } from "@/components/site/inquiry-form";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { company, faqs, offices } from "@/data/vc";
@@ -20,10 +21,7 @@ const quickActions = [
 
 const directions = (lines: string[]) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(", "))}`;
 
-export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
-  const { topic } = await searchParams;
-  const defaultTopic = typeof topic === "string" ? topic.slice(0, 120) : "";
-
+export default function ContactPage() {
   const details = [
     { icon: Phone, label: "Second line", value: company.phoneAlt, href: `tel:${company.phoneAltHref}` },
     { icon: Printer, label: "Fax", value: company.fax },
@@ -78,7 +76,9 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">Send a message</p>
                 <h2 className="font-heading mt-2 text-3xl font-bold uppercase tracking-wide text-navy-900">Tell us about your matter</h2>
                 <div className="mt-8">
-                  <InquiryForm defaultTopic={defaultTopic} />
+                  <Suspense fallback={<InquiryForm />}>
+                    <InquiryFormFromUrl />
+                  </Suspense>
                 </div>
               </div>
             </Reveal>

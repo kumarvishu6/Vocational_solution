@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, ChevronDown, Loader2, Lock } from "lucide-react";
 import { services } from "@/data/vc";
 import { cn } from "@/lib/utils";
@@ -48,6 +49,12 @@ function Select({ id, name, label, options, placeholder, defaultValue, required 
       </div>
     </div>
   );
+}
+
+/** Reads ?topic= in the browser, so the contact page can stay pre-built and fast. */
+export function InquiryFormFromUrl() {
+  const topic = useSearchParams().get("topic")?.slice(0, 120) ?? "";
+  return <InquiryForm key={topic} defaultTopic={topic} />;
 }
 
 export function InquiryForm({ defaultTopic = "" }: { defaultTopic?: string }) {
