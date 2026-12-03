@@ -77,7 +77,6 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               <div className="rounded-md bg-white p-6 shadow-sm ring-1 ring-navy-900/10 sm:p-10">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">Send a message</p>
                 <h2 className="font-heading mt-2 text-3xl font-bold uppercase tracking-wide text-navy-900">Tell us about your matter</h2>
-                <p className="mt-2 text-sm text-ink-500">Takes about two minutes. Fields marked optional can be skipped.</p>
                 <div className="mt-8">
                   <InquiryForm defaultTopic={defaultTopic} />
                 </div>

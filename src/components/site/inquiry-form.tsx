@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, CheckCircle2, Loader2, Lock } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Loader2, Lock } from "lucide-react";
 import { services } from "@/data/vc";
 import { cn } from "@/lib/utils";
 
@@ -10,55 +10,42 @@ const field =
   "h-12 w-full rounded-md border border-navy-900/15 bg-white px-4 text-[0.95rem] text-navy-900 outline-none transition-colors placeholder:text-ink-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10";
 const labelClass = "mb-1.5 block text-sm font-medium text-ink-700";
 
-const roles = ["Attorney", "Individual", "Employer", "Other"];
 const topics = [...services.map((s) => s.title), "Fees or payment", "Other / not sure"];
-const contactMethods = ["Email", "Phone"];
+const roles = ["Attorney", "Individual", "Employer", "Other"];
 
-/** A row of pill-shaped radio buttons. */
-function Pills({
-  name,
-  options,
-  defaultValue,
-  required,
-}: {
+function Select({ id, name, label, options, placeholder, defaultValue, required }: {
+  id: string;
   name: string;
+  label: string;
   options: string[];
+  placeholder: string;
   defaultValue?: string;
   required?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {options.map((o, i) => (
-        <label key={o} className="cursor-pointer">
-          <input
-            type="radio"
-            name={name}
-            value={o}
-            defaultChecked={o === defaultValue}
-            required={required && i === 0}
-            className="peer sr-only"
-          />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-navy-900/15 bg-white px-4 py-2 text-sm font-medium text-ink-700 transition-all hover:border-navy-900/40 peer-checked:border-navy-900 peer-checked:bg-navy-900 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gold-400">
-            {o}
-          </span>
-        </label>
-      ))}
-    </div>
-  );
-}
-
-function Group({ step, title, children }: { step: number; title: string; children: ReactNode }) {
-  return (
-    <div className="border-t border-navy-900/10 pt-7 first:border-0 first:pt-0">
-      <fieldset>
-        <legend className="flex items-center gap-3 text-base font-semibold text-navy-900">
-          <span className="font-heading flex h-7 w-7 items-center justify-center rounded-full bg-gold-100 text-xs font-bold text-gold-600">
-            {step}
-          </span>
-          {title}
-        </legend>
-        <div className="mt-4">{children}</div>
-      </fieldset>
+    <div>
+      <label htmlFor={id} className={labelClass}>
+        {label} {!required && <span className="font-normal text-ink-300">(optional)</span>}
+      </label>
+      <div className="relative">
+        <select
+          id={id}
+          name={name}
+          required={required}
+          defaultValue={defaultValue ?? ""}
+          className={cn(field, "cursor-pointer appearance-none pr-10 invalid:text-ink-300")}
+        >
+          <option value="" disabled={required}>
+            {placeholder}
+          </option>
+          {options.map((o) => (
+            <option key={o} className="text-navy-900">
+              {o}
+            </option>
+          ))}
+        </select>
+        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+      </div>
     </div>
   );
 }
@@ -132,46 +119,43 @@ export function InquiryForm({ defaultTopic = "" }: { defaultTopic?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-7">
-      <Group step={1} title="What can we help with?">
-        <Pills name="topic" options={topics} defaultValue={defaultTopic ? "Fees or payment" : undefined} required />
-        <p className="mt-4 text-sm text-ink-500">I&apos;m reaching out as</p>
-        <div className="mt-2">
-          <Pills name="role" options={roles} />
-        </div>
-      </Group>
-
-      <Group step={2} title="Your details">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="c-name" className={labelClass}>
-              Full name
-            </label>
-            <input id="c-name" name="name" required autoComplete="name" className={field} />
-          </div>
-          <div>
-            <label htmlFor="c-email" className={labelClass}>
-              Email
-            </label>
-            <input id="c-email" name="email" type="email" required autoComplete="email" placeholder="you@lawfirm.com" className={field} />
-          </div>
-          <div>
-            <label htmlFor="c-phone" className={labelClass}>
-              Phone <span className="font-normal text-ink-300">(optional)</span>
-            </label>
-            <input id="c-phone" name="phone" type="tel" autoComplete="tel" className={field} />
-          </div>
-          <div>
-            <label htmlFor="c-firm" className={labelClass}>
-              Firm or company <span className="font-normal text-ink-300">(optional)</span>
-            </label>
-            <input id="c-firm" name="firm" autoComplete="organization" className={field} />
-          </div>
-        </div>
-      </Group>
-
-      <Group step={3} title="Your message">
-        <label htmlFor="c-message" className="sr-only">
+    <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
+      <Select
+        id="c-topic"
+        name="topic"
+        label="How can we help?"
+        options={topics}
+        placeholder="Select a service…"
+        defaultValue={defaultTopic ? "Fees or payment" : undefined}
+        required
+      />
+      <Select id="c-role" name="role" label="I am a" options={roles} placeholder="Select…" />
+      <div>
+        <label htmlFor="c-name" className={labelClass}>
+          Full name
+        </label>
+        <input id="c-name" name="name" required autoComplete="name" className={field} />
+      </div>
+      <div>
+        <label htmlFor="c-email" className={labelClass}>
+          Email
+        </label>
+        <input id="c-email" name="email" type="email" required autoComplete="email" placeholder="you@lawfirm.com" className={field} />
+      </div>
+      <div>
+        <label htmlFor="c-phone" className={labelClass}>
+          Phone <span className="font-normal text-ink-300">(optional)</span>
+        </label>
+        <input id="c-phone" name="phone" type="tel" autoComplete="tel" className={field} />
+      </div>
+      <div>
+        <label htmlFor="c-firm" className={labelClass}>
+          Firm or company <span className="font-normal text-ink-300">(optional)</span>
+        </label>
+        <input id="c-firm" name="firm" autoComplete="organization" className={field} />
+      </div>
+      <div className="sm:col-span-2">
+        <label htmlFor="c-message" className={labelClass}>
           Message
         </label>
         <textarea
@@ -183,15 +167,22 @@ export function InquiryForm({ defaultTopic = "" }: { defaultTopic?: string }) {
           placeholder="Briefly describe the matter, any deadlines, and the vocational questions at issue."
           className={cn(field, "h-auto resize-y py-3 leading-relaxed")}
         />
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <span className="text-sm text-ink-500">Best way to reach you</span>
-          <Pills name="preferred" options={contactMethods} defaultValue="Email" />
-        </div>
-      </Group>
+      </div>
+      <fieldset className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:col-span-2">
+        <legend className="float-left mr-6 text-sm font-medium text-ink-700">Best way to reach you</legend>
+        {["Email", "Phone"].map((m) => (
+          <label key={m} className="flex cursor-pointer items-center gap-2 text-sm text-ink-700">
+            <input type="radio" name="preferred" value={m} defaultChecked={m === "Email"} className="h-4 w-4 accent-navy-900" />
+            {m}
+          </label>
+        ))}
+      </fieldset>
 
-      {status === "error" && <p className="rounded-md bg-amaranth-100 px-4 py-3 text-sm text-amaranth-600">{error}</p>}
+      {status === "error" && (
+        <p className="rounded-md bg-amaranth-100 px-4 py-3 text-sm text-amaranth-600 sm:col-span-2">{error}</p>
+      )}
 
-      <div className="flex flex-col-reverse gap-4 border-t border-navy-900/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col-reverse gap-4 border-t border-navy-900/10 pt-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-center gap-2 text-xs text-ink-500">
           <Lock className="h-3.5 w-3.5 shrink-0 text-gold-600" />
           Confidential, whether or not we are retained.
@@ -199,9 +190,9 @@ export function InquiryForm({ defaultTopic = "" }: { defaultTopic?: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="shine font-heading inline-flex h-12 items-center justify-center gap-2 rounded-md bg-navy-900 px-8 text-sm font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-navy-800 disabled:opacity-70"
+          className="font-heading inline-flex h-12 items-center justify-center gap-2 rounded-md bg-navy-900 px-8 text-sm font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-navy-800 disabled:opacity-70"
         >
-          {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+          {status === "sending" && <Loader2 className="h-4 w-4 animate-spin" />}
           Send message
         </button>
       </div>
