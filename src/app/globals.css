@@ -441,3 +441,13 @@ body {
   background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+
+/* Her PayPal payment button: our page already shows the service and total, so hide PayPal's repeat of them. */
+.paypal-hosted .item-header,
+.paypal-hosted .item-description {
+  display: none !important;
+}
+.paypal-hosted [id$="-wrapper"],
+.paypal-hosted .paypal-buttons-layout {
+  margin: 0 !important;
+}

@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, CreditCard, Mail, Menu, Phone, X } from "lucide-react";
-import { CartButton } from "@/components/site/cart";
 import { SiteIcon } from "@/components/site/icon";
 import { company, navLinks, services } from "@/data/vc";
 import { cn } from "@/lib/utils";
@@ -147,7 +146,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-3">
-            <CartButton />
             <Link
               href="/book"
               className="shine font-heading hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-sm bg-navy-900 px-4 py-3 text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-navy-800 xl:inline-flex"

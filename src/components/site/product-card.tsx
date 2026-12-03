@@ -1,35 +1,15 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowRight, Check, Plus } from "lucide-react";
-import { useCart } from "@/components/site/cart";
-import { formatPrice, productLabel, type Product } from "@/data/vc";
+import { ArrowRight, Lock } from "lucide-react";
+import { formatPrice, paypalButtonFor, productLabel, type Product } from "@/data/vc";
 import { cn } from "@/lib/utils";
 
-/** Adds the service and opens the cart, so checkout is one click away. */
-function AddToCartButton({ id }: { id: string }) {
-  const { add, items, setOpen } = useCart();
-  const inCart = items.some((i) => i.product.id === id);
-
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        if (!inCart) add(id);
-        setOpen(true);
-      }}
-      className={cn(
-        "font-heading inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm px-5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300",
-        inCart ? "bg-gold-400 text-navy-950 hover:bg-gold-300" : "bg-navy-900 text-white hover:bg-navy-800"
-      )}
-    >
-      {inCart ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-      {inCart ? "In your cart" : "Add to cart"}
-    </button>
-  );
-}
+const buttonBase =
+  "font-heading inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm px-5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300";
 
 export function ProductCard({ product, delay = 0 }: { product: Product; delay?: number }) {
+  const quote = `/contact?topic=${encodeURIComponent(productLabel(product))}`;
+  const payable = product.price !== null && paypalButtonFor(product.id);
+
   return (
     <article
       className="animate-fade-up group relative flex h-full flex-col overflow-hidden rounded-sm bg-white p-7 shadow-sm ring-1 ring-navy-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/10"
@@ -43,15 +23,14 @@ export function ProductCard({ product, delay = 0 }: { product: Product; delay?: 
       </p>
       {product.description && <p className="mt-4 flex-1 text-[0.95rem] leading-relaxed text-ink-500">{product.description}</p>}
       <div className={cn("pt-6", !product.description && "mt-auto")}>
-        {product.price === null ? (
-          <Link
-            href={`/contact?topic=${encodeURIComponent(productLabel(product))}`}
-            className="font-heading inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm border border-navy-900 text-xs font-semibold uppercase tracking-[0.16em] text-navy-900 transition-colors hover:bg-navy-900 hover:text-white"
-          >
-            Request a quote <ArrowRight className="h-4 w-4" />
+        {payable ? (
+          <Link href={`/pay/${product.id}`} className={cn(buttonBase, "bg-navy-900 text-white hover:bg-navy-800")}>
+            <Lock className="h-4 w-4" /> Pay {formatPrice(product.price)}
           </Link>
         ) : (
-          <AddToCartButton id={product.id} />
+          <Link href={quote} className={cn(buttonBase, "border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white")}>
+            {product.price === null ? "Request a quote" : "Request an invoice"} <ArrowRight className="h-4 w-4" />
+          </Link>
         )}
       </div>
     </article>

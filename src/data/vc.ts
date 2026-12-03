@@ -614,8 +614,22 @@ export const serviceFees: Record<string, string[]> = {
 
 export const productLabel = (p: Product) => (p.detail ? `${p.name} (${p.detail})` : p.name);
 
-/** Hourly items are bought by the hour, so the cart says "hours" instead of "qty". */
-export const isHourly = (p: Product) => p.detail?.toLowerCase() === "per hour";
+/**
+ * Her PayPal payment buttons (from PayPal's "Pay links and buttons"). The price of each button is set in
+ * her PayPal account, so a price change there must match the fee shown on the site.
+ */
+export const paypal = {
+  clientId: "BAA7lAunlBk1g0qXF00noH2wG9euAFmQznVulYWkprbB8JkWhpfEHlT9IpKC6kD3eXVRbgfR1Y2fOM8IIU",
+  buttons: {
+    "case-consultation": "U327NW4462RXN",
+    "retainer-personal-injury": "X8Q2M6DQZP7W8",
+    "retainer-employment-law": "TA8FVGSFBZ7NG",
+    "retainer-long-term-disability": "PMJXH55JJYLBJ",
+    "career-premium": "VWJFN4RBT6JY6",
+  } as Record<string, string>,
+};
+
+export const paypalButtonFor = (productId: string): string | undefined => paypal.buttons[productId];
 
 export const consultationTypes = [
   {

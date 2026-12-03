@@ -8,7 +8,10 @@ const nextConfig: NextConfig = {
     remotePatterns: supabaseUrl ? [new URL(`${supabaseUrl}/storage/v1/object/public/**`)] : [],
   },
   redirects() {
-    return [{ source: "/shop", destination: "/fees", permanent: true }];
+    return [
+      { source: "/shop", destination: "/fees", permanent: true },
+      { source: "/checkout/:path*", destination: "/fees", permanent: false },
+    ];
   },
 };
 

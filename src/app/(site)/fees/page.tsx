@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const assurances = [
-  { icon: ShieldCheck, text: "Secure checkout by PayPal. Card details never touch this website." },
+  { icon: ShieldCheck, text: "Secure payment by PayPal. Card details never touch this website." },
   { icon: CreditCard, text: "Pay with PayPal, any major debit or credit card, or Venmo." },
   { icon: CalendarCheck, text: "Our office follows up within one business day of payment." },
 ];
@@ -37,7 +37,7 @@ export default async function FeesPage() {
       <section className="bg-cloud py-14 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <SectionHeading eyebrow="Pay online" title="Consultations, retainers & counseling">
-            Add a service to your cart and check out with PayPal, card, or Venmo.
+            Choose a service and pay securely with PayPal, Venmo, or any debit or credit card.
           </SectionHeading>
           <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
             {payable.map((p, i) => (
